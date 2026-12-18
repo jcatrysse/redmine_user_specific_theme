@@ -88,6 +88,24 @@ class RedmineUserSpecificTheme::MyControllerTest < Redmine::ControllerTest
     end
   end
 
+  def test_show_ui_theme_blank_option_is_labelled_default_and_selected_without_preference
+    get :account
+
+    assert_response :success
+    assert_select 'select[name=?]', 'pref[ui_theme]' do
+      assert_select 'option:first-child[value=""]', :text => 'Default'
+      assert_select 'option[selected]', :count => 0
+    end
+  end
+
+  def test_show_ui_theme_blank_option_label_is_translated
+    User.find(2).update!(:language => 'nl')
+
+    get :account
+
+    assert_select 'select[name=?] option:first-child[value=""]', 'pref[ui_theme]', :text => 'Standaard'
+  end
+
   def test_user_stylesheet_is_used_on_the_page
     User.find(2).tap { |u| u.pref.others[:ui_theme] = 'ust_alpha'; u.pref.save! }
 

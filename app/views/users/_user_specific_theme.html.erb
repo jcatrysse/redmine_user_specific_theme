@@ -2,5 +2,5 @@
   <%= label_tag :user_preference_attributes_ui_theme, l(:field_ui_theme) %><br>
   <%= select_tag 'pref[ui_theme]',
                  options_for_select(Redmine::Themes.themes.map { |theme| [theme.name, theme.id] },
-                                    @pref[:ui_theme]), include_blank: true %>
+                                    @pref[:ui_theme]), include_blank: l(:label_default) %>
 </p>

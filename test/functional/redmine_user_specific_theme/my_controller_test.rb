@@ -104,6 +104,7 @@ class RedmineUserSpecificTheme::MyControllerTest < Redmine::ControllerTest
     get :account
 
     assert_select 'select[name=?] option:first-child[value=""]', 'pref[ui_theme]', :text => 'Standaard'
+    assert_select 'label[for=pref_ui_theme]', :text => 'Thema'
   end
 
   def test_show_ui_theme_label_belongs_to_the_select

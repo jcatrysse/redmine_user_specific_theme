@@ -106,6 +106,12 @@ class RedmineUserSpecificTheme::MyControllerTest < Redmine::ControllerTest
     assert_select 'select[name=?] option:first-child[value=""]', 'pref[ui_theme]', :text => 'Standaard'
   end
 
+  def test_show_ui_theme_label_belongs_to_the_select
+    get :account
+
+    assert_select 'fieldset.tabular p > label[for=pref_ui_theme] + select#pref_ui_theme[name=?]', 'pref[ui_theme]'
+  end
+
   def test_user_stylesheet_is_used_on_the_page
     User.find(2).tap { |u| u.pref.others[:ui_theme] = 'ust_alpha'; u.pref.save! }
 
